@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article."
+title: "Trends in CDK4/6 Inhibitor Dispensing and Gross Spending in Medicare Part D, 2015–2024: analysis code"
+authors:
+  - family-names: Nyame
+    given-names: Mustapha Murtala
+    affiliation: "University of South Carolina"
+    orcid: "https://orcid.org/0000-0002-8539-8032"
+  - family-names: Banahene
+    given-names: David
+  - family-names: Gyamfi
+    given-names: Sandra Mansa
+  - family-names: Richmond
+    given-names: Amo
+  - family-names: Adu
+    given-names: Yaw Amankwah
+  - family-names: Amuyao
+    given-names: Francis Mawutor
+license: MIT
+version: "1.0.0"
+repository-code: "https://github.com/nyamemustapha-stack/cdk46-medicare-partd"

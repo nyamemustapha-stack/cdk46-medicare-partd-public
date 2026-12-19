@@ -1,0 +1,8 @@
+# CMS, BLS and derived files are not stored in the repository; see README for retrieval.
+data/
+output/
+*.csv
+*.rds
+*.RData
+.Rhistory
+.Rproj.user/
