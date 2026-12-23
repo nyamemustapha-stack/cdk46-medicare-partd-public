@@ -101,7 +101,7 @@ f1 <- ggplot(share, aes(x, share_fills, fill = agent)) +
 # JAMA Network Open: figure titles and notes go in the manuscript legends, not in the image
 f1 <- f1 + labs(title = NULL, subtitle = NULL, caption = NULL) +
   theme(plot.margin = margin(t = 26, r = 6, b = 4, l = 4))   # room for the milestone markers above the panel
-save_fig(f1, "Figure1_market_share", 7.2, 4.6)
+save_fig(f1, "Figure2_market_share", 7.2, 4.6)
 
 
 # ---- Figure 2: volume and real cost per fill by agent ----
@@ -124,7 +124,7 @@ f2b <- ggplot(nat[nat$Tot_30day_Fills > 0 & !(nat$year == 2017 & nat$agent != "P
   labs(x = NULL, y = "Gross cost per 30-day fill\n(thousands of 2024 US$)",
        title = "B. Real gross cost per 30-day fill") + theme_pub
 f2 <- (f2a | f2b)   # titles and notes are in the manuscript legends
-save_fig(f2, "Figure2_fills_and_cost_per_fill", 7.2, 3.4)
+save_fig(f2, "SupplementaryFigure2_fills_and_cost_per_fill", 7.2, 3.4)
 
 
 # ---- Figure 3: state rates, 2019 and 2024 (dot plot; easier to read than a choropleth) ----
@@ -144,11 +144,11 @@ f3 <- ggplot(w) +
   annotate("text", x = max(w$fills_per_1000_class.2024) * 0.98, y = 5, label = "2019", colour = "#6da7ec",
            family = "Arial", size = 2.8, hjust = 1) +
   labs(x = "CDK4/6 inhibitor 30-day fills per 1,000 Part D enrollees", y = NULL,
-       title = "eFigure 1. State rates of CDK4/6 inhibitor use in Medicare Part D, 2019 and 2024") +
+       title = "Supplementary Figure 1. State rates of CDK4/6 inhibitor use in Medicare Part D, 2019 and 2024") +
   theme_pub + theme(axis.text.y = element_text(size = 6.3), panel.grid.major.y = element_blank(),
                     panel.grid.major.x = element_line(colour = grid_col, linewidth = 0.3))
 f3 <- f3 + labs(title = NULL)   # title is in the supplement heading
-save_fig(f3, "eFigure1_state_rates", 6.0, 7.6)
+save_fig(f3, "SupplementaryFigure1_state_rates", 6.0, 7.6)
 
 
 # ---- Figure 4: what the prescriber-level file shows versus the complete totals ----
@@ -183,7 +183,7 @@ f4b <- ggplot(obs_share, aes(year, diff_pp, colour = agent, linetype = agent, sh
   scale_x_continuous(breaks = 2018:2024) +
   labs(x = NULL, y = "Percentage points", title = "B. Error in agent share if computed\nfrom the prescriber-level file") + theme_pub
 f4 <- (f4a | f4b)   # titles and notes are in the manuscript legends
-save_fig(f4, "Figure3_suppression", 7.2, 3.4)
+save_fig(f4, "Figure1_suppression", 7.2, 3.4)
 
 
 # ---- Tables (Word) ----

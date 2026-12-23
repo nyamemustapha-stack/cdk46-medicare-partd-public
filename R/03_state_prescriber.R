@@ -23,7 +23,7 @@
 #           log L_j = log f_NB(y_j; mu_j, theta) - log P(Y >= 11; mu_j, theta),
 #       with NPI-clustered sandwich errors (scores by central differences), which in
 #       principle recovers the untruncated mean.
-# Model (b) was planned as primary. It failed an external check made in 05_suppression.R:
+# Model (b) was planned as primary. It failed an external check made in 04_suppression.R:
 # it implies that 4.8% of prescriber-agent-years reach 11 claims, whereas the Geography and
 # Drug file shows that 39.4% of prescribers do. Its correction depends entirely on the NB
 # shape below 11, which the data cannot inform, so it extrapolates badly. Model (a), with its
@@ -213,13 +213,27 @@ irr <- data.frame(
   lcl_ordinary = exp(coef(nb_ord)[keep] - 1.96 * se_ord[keep]),
   ucl_ordinary = exp(coef(nb_ord)[keep] + 1.96 * se_ord[keep]))
 write.csv(irr, file.path(out_dir, "intensity_models.csv"), row.names = FALSE)
+
+# Complete results: every model term, including the intercept and calendar years
+k <- length(coef(nb_ord))
+b_trunc <- fit$par[seq_len(k)]
+irr_full <- data.frame(
+  term = names(coef(nb_ord)),
+  irr_ordinary = exp(coef(nb_ord)),
+  lcl_ordinary = exp(coef(nb_ord) - 1.96 * se_ord),
+  ucl_ordinary = exp(coef(nb_ord) + 1.96 * se_ord),
+  irr_truncated = exp(b_trunc),
+  lcl_truncated = exp(b_trunc - 1.96 * se_trunc[seq_len(k)]),
+  ucl_truncated = exp(b_trunc + 1.96 * se_trunc[seq_len(k)]),
+  row.names = NULL)
+write.csv(irr_full, file.path(out_dir, "intensity_models_full.csv"), row.names = FALSE)
 cat("\nIncidence rate ratios for claims per prescriber-agent-year (reference: hem/onc physician, palbociclib, South):\n")
 print(data.frame(term = irr$term, round(irr[, -1], 3)), row.names = FALSE)
 
 # Diagnostic (a reason not to extrapolate, not a formal calibration test): the truncated model implies, for each observed record, the probability that a
 # prescriber-agent-year with those covariates reaches the 11-claim threshold. Its average
 # can be checked against the share of prescribers CMS counts in the Geography and Drug file
-# that appear in the Provider and Drug file (05_suppression.R).
+# that appear in the Provider and Drug file (04_suppression.R).
 par_hat <- fit$par
 mu_hat <- exp(drop(X %*% par_hat[-length(par_hat)]))
 p_obs <- pnbinom(trunc_at - 1, size = exp(par_hat[length(par_hat)]), mu = mu_hat, lower.tail = FALSE)

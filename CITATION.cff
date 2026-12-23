@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the article."
-title: "Trends in CDK4/6 Inhibitor Dispensing and Gross Spending in Medicare Part D, 2015–2024: analysis code"
+title: "Prescriber data suppression and estimates of CDK4/6 inhibitor dispensing and spending in Medicare Part D: analysis code"
 authors:
   - family-names: Nyame
     given-names: Mustapha Murtala

@@ -2,7 +2,7 @@
 
 Analysis code for:
 
-> Trends in CDK4/6 Inhibitor Dispensing and Gross Spending in Medicare Part D, 2015–2024. *Manuscript submitted for publication.*
+> Prescriber data suppression and estimates of CDK4/6 inhibitor dispensing and spending in Medicare Part D. *Manuscript submitted for publication.*
 
 The study describes national use and gross spending for palbociclib, ribociclib and abemaciclib in Medicare Part D, divides spending growth into fill volume, drug mix and cost per fill, describes state rates and prescriber specialty, and measures how much use the public prescriber-level file omits because CMS withholds prescriber-drug records with fewer than 11 claims.
 
@@ -39,7 +39,7 @@ The run takes about 4 minutes and needs no internet. Outputs:
 |---|---|
 | `output/derived/` | national, state and prescriber analysis datasets and the cleaning log |
 | `output/results/` | every result as CSV (unrounded), `results_for_text.txt` with each number cited in the paper, and `supplement/` |
-| `output/tables/`, `output/figures/` | Tables 1 and 2, Figures 1 to 3 and eFigure 1 (PNG and PDF) |
+| `output/tables/`, `output/figures/` | Tables 1 and 2, Figures 1 and 2, and Supplementary Figures 1 and 2 (PNG and PDF) |
 | `output/logs/` | console output of each step and `session_info.txt` |
 
 ## Scripts
@@ -48,12 +48,12 @@ The run takes about 4 minutes and needs no internet. Outputs:
 |---|---|---|
 | `R/00_setup.R` | pinned inputs, output folders, checksum check | |
 | `R/01_clean.R` | agent definitions, ribociclib products combined, state grid and enrollment denominators, prescriber-agent-year records | Methods |
-| `R/02_national.R` | national counts, cost per fill in 2024 dollars, shares, LMDI and counterfactual spending decompositions | Table 1, Table 2, Figures 1–2 |
-| `R/03_state_prescriber.R` | state rates, Gini with bootstrap, outliers, specialty shares, ordinary and truncated negative binomial models | State and prescriber results, eTable 1, eFigure 1 |
-| `R/04_suppression.R` | share of national prescribers, claims, fills and cost visible in the prescriber file | Figure 3A, suppression results |
-| `R/05_tables_figures.R` | tables, figures, prescriber-file versus national shares | Tables 1–2, Figures 1–3 |
+| `R/02_national.R` | national counts, cost per fill in 2024 dollars, shares, LMDI and counterfactual spending decompositions | Tables 1 and 2, Figure 2, Supplementary Figure 2 |
+| `R/03_state_prescriber.R` | state rates, Gini with bootstrap, outliers, specialty shares, ordinary and truncated negative binomial models (summary and complete results) | State and prescriber results, Supplementary Table 3, Supplementary Figure 1 |
+| `R/04_suppression.R` | share of national prescribers, claims, fills and cost visible in the prescriber file | Figure 1A, comparison of the two files |
+| `R/05_tables_figures.R` | tables, figures, prescriber-file versus national shares | Tables 1 and 2, Figures 1 and 2, Supplementary Figures 1 and 2 |
 | `R/06_results_for_text.R` | every number cited in the text | Results |
-| `R/07_supplement.R` | eTable 1 and the CPI sensitivity analysis | eTables 1–2 |
+| `R/07_supplement.R` | comparison of the two files by drug and year, CPI sensitivity analysis, complete model results | Supplementary Tables 1 to 3 |
 | `R/08_checks.R` | keys, denominators, nonnegative costs, shares summing to 1, sign convention, additive decomposition | |
 
 ## Analytic decisions
